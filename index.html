@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIDVLMS — بوابة الاختبار النظري</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">IIDVLMS</span>
+        <div>
+          <h1 id="siteTitle">بوابة الاختبار النظري للقيادة</h1>
+          <p id="siteSubtitle">100 سؤال (50 إشارات ومرور + 50 ميكانيك) — النجاح من 60/100</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="progressBadge" class="progress-badge hidden">0 / 100</span>
+        <button id="langToggle" class="btn btn-outline" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شاشة الدخول بالرقم الوطني فقط -->
+    <section id="startSection" class="card start-card">
+      <h2 id="startTitle">ابدأ الاختبار النظري</h2>
+      <p id="startDesc" class="muted">
+        أدخل رقمك الوطني فقط لبدء الاختبار. كل سؤال عليه علامة واحدة (المجموع من 100)، وتحتاج على الأقل 60 إجابة صحيحة (60/100) للنجاح.
+      </p>
+
+      <div class="meta-chips">
+        <span class="chip" id="chipTotal">100 سؤال</span>
+        <span class="chip" id="chipSigns">50 إشارات ومرور</span>
+        <span class="chip" id="chipMech">50 ميكانيك</span>
+        <span class="chip chip-pass" id="chipPass">النجاح: 60 / 100</span>
+      </div>
+
+      <form id="startForm" class="start-form" novalidate>
+        <label for="nationalNoInput" id="nationalNoLabel">الرقم الوطني</label>
+        <input
+          id="nationalNoInput"
+          type="text"
+          autocomplete="off"
+          maxlength="32"
+          placeholder="مثال: 0230411416"
+          required
+        />
+        <p id="startError" class="error-text hidden"></p>
+        <button id="startBtn" type="submit" class="btn btn-primary btn-lg">بدء الاختبار</button>
+      </form>
+    </section>
+
+    <!-- شاشة الاختبار والنتيجة -->
+    <section id="examSection" class="hidden">
+      <div class="applicant-bar card">
+        <div>
+          <span id="applicantLabel" class="muted">الرقم الوطني:</span>
+          <strong id="applicantValue" class="ltr-text"></strong>
+        </div>
+        <div class="applicant-progress">
+          <span id="answeredLabel">تمت الإجابة على:</span>
+          <strong id="answeredCount">0 / 100</strong>
+        </div>
+      </div>
+
+      <!-- ملخص النتيجة بعد التسليم -->
+      <div id="resultBanner" class="card result-banner hidden">
+        <div class="result-head">
+          <div>
+            <span id="resultStatusBadge" class="status-badge"></span>
+            <h2 id="resultHeadline"></h2>
+          </div>
+          <div class="score-circle" id="scoreCircle">
+            <span id="scoreValue">0</span>
+            <small>/ 100</small>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span id="statCorrectLabel" class="muted">الإجابات الصحيحة</span>
+            <strong id="statCorrect">0 / 100</strong>
+          </div>
+          <div class="stat-box">
+            <span id="statSignsLabel" class="muted">قسم الإشارات</span>
+            <strong id="statSigns">0 / 50</strong>
+          </div>
+          <div class="stat-box">
+            <span id="statMechLabel" class="muted">قسم الميكانيك</span>
+            <strong id="statMech">0 / 50</strong>
+          </div>
+          <div class="stat-box">
+            <span id="statPassLabel" class="muted">علامة النجاح</span>
+            <strong>60 / 100</strong>
+          </div>
+        </div>
+
+        <div id="syncBox" class="sync-box">
+          <p id="syncMessage"></p>
+          <button id="retrySendBtn" type="button" class="btn btn-outline hidden"></button>
+        </div>
+
+        <div class="result-actions">
+          <button id="newExamBtn" type="button" class="btn btn-primary"></button>
+        </div>
+      </div>
+
+      <!-- شبكة الأسئلة المتجاوبة: 3 / 2 / 1 -->
+      <div id="questionsGrid" class="questions-grid"></div>
+
+      <!-- شريط التسليم -->
+      <div id="submitArea" class="card submit-area">
+        <p id="submitHint" class="muted"></p>
+        <p id="submitError" class="error-text hidden"></p>
+        <button id="submitBtn" type="button" class="btn btn-primary btn-lg"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="footerText">IIDVLMS — النظام الذكي المتكامل لإدارة رخص القيادة والمركبات</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
