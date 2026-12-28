@@ -16,7 +16,7 @@
       chipMech: "50 ميكانيك",
       chipPass: "النجاح: 60 / 100",
       nationalNoLabel: "الرقم الوطني",
-      nationalNoPlaceholder: "مثال: 0230411416",
+      nationalNoPlaceholder: "أدخل رقمك الوطني",
       startBtn: "بدء الاختبار",
       errNationalEmpty: "يُرجى إدخال الرقم الوطني أولاً.",
       applicantLabel: "الرقم الوطني:",
