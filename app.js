@@ -58,7 +58,7 @@
       chipMech: "50 Mechanics",
       chipPass: "Pass Mark: 60 / 100",
       nationalNoLabel: "National Number",
-      nationalNoPlaceholder: "e.g. 0230411416",
+      nationalNoPlaceholder: "National Number",
       startBtn: "Start Exam",
       errNationalEmpty: "Please enter your National Number first.",
       applicantLabel: "National No.:",
