@@ -1,631 +1,888 @@
-:root {
-  --bg: #f1f5f9;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-  --primary: #1d4ed8;
-  --primary-hover: #1e40af;
-  --navy: #0f172a;
-  --success: #15803d;
-  --success-bg: #dcfce7;
-  --success-border: #22c55e;
-  --danger: #b91c1c;
-  --danger-bg: #fee2e2;
-  --danger-border: #ef4444;
-  --warn-border: #f59e0b;
-  --radius: 14px;
-  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.ltr-text {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-/* Header */
-.topbar {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-  color: #ffffff;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.2);
-}
-
-.topbar-inner {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-badge {
-  background: #38bdf8;
-  color: #0f172a;
-  font-weight: 800;
-  font-size: 0.85rem;
-  padding: 6px 10px;
-  border-radius: 8px;
-  letter-spacing: 0.5px;
-  direction: ltr;
-}
-
-.brand h1 {
-  font-size: 1.12rem;
-  font-weight: 700;
-}
-
-.brand p {
-  font-size: 0.82rem;
-  color: #cbd5e1;
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.progress-badge {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  direction: ltr;
-}
-
-/* Container & Cards */
-.container {
-  max-width: 1360px;
-  width: 100%;
-  margin: 24px auto;
-  padding: 0 20px;
-  flex: 1;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 20px;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: none;
-  border-radius: 10px;
-  padding: 9px 18px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.18s ease, transform 0.1s ease, opacity 0.18s ease;
-  font-family: inherit;
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-}
-
-.btn-outline {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.btn-outline:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-.sync-box .btn-outline {
-  background: #ffffff;
-  color: var(--text);
-  border-color: var(--border);
-}
-
-.sync-box .btn-outline:hover:not(:disabled) {
-  background: #f8fafc;
-}
-
-.btn-lg {
-  padding: 12px 28px;
-  font-size: 1rem;
-}
-
-/* Start Card */
-.start-card {
-  max-width: 600px;
-  margin: 40px auto;
-  text-align: center;
-  padding: 32px 28px;
-}
-
-.start-card h2 {
-  font-size: 1.5rem;
-  margin-bottom: 10px;
-}
-
-.meta-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 18px 0 24px;
-}
-
-.chip {
-  background: #e2e8f0;
-  color: #1e293b;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-.chip-pass {
-  background: var(--success-bg);
-  color: var(--success);
-}
-
-.start-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  text-align: start;
-}
-
-.start-form label {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.start-form input {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  font-size: 1.02rem;
-  font-family: inherit;
-  direction: ltr;
-  text-align: center;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-html[dir="rtl"] .start-form input::placeholder {
-  direction: rtl;
-  unicode-bidi: plaintext;
-}
-
-.start-form input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
-}
-
-.error-text {
-  color: var(--danger);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-/* Applicant Bar */
-.applicant-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding: 14px 20px;
-}
-
-/* Result Banner */
-.result-banner {
-  margin-bottom: 20px;
-  border-width: 2px;
-}
-
-.result-banner.pass {
-  border-color: var(--success-border);
-  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
-}
-
-.result-banner.fail {
-  border-color: var(--danger-border);
-  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
-}
-
-.result-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.status-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-.status-badge.pass {
-  background: var(--success-bg);
-  color: var(--success);
-}
-
-.status-badge.fail {
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-
-.score-circle {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  border: 4px solid;
-  direction: ltr;
-}
-
-.score-circle.pass {
-  border-color: var(--success-border);
-  color: var(--success);
-  background: #ffffff;
-}
-
-.score-circle.fail {
-  border-color: var(--danger-border);
-  color: var(--danger);
-  background: #ffffff;
-}
-
-.score-circle span {
-  font-size: 1.75rem;
-  line-height: 1;
-}
-
-.score-circle small {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.result-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.stat-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 12px;
-  text-align: center;
-}
-
-.stat-box strong {
-  display: block;
-  font-size: 1.05rem;
-  margin-top: 2px;
-  direction: ltr;
-}
-
-.sync-box {
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: #f1f5f9;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.sync-box.ok {
-  background: var(--success-bg);
-  border-color: var(--success-border);
-  color: var(--success);
-}
-
-.sync-box.err {
-  background: var(--danger-bg);
-  border-color: var(--danger-border);
-  color: var(--danger);
-}
-
-.result-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-/* ===================================================
-   Responsive Questions Grid:
-   - Laptop (> 1024px): 3 questions per row
-   - Tablet (640px – 1024px): 2 questions per row
-   - Mobile (< 640px): 1 question per row
-   =================================================== */
-.questions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-@media (max-width: 1024px) {
-  .questions-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .result-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 639px) {
-  .questions-grid {
-    grid-template-columns: 1fr;
-  }
-  .topbar-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .topbar-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .result-stats {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* Question Card */
-.q-card {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.q-card.missing {
-  border-color: var(--warn-border);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
-}
-
-.q-card.correct {
-  border-color: var(--success-border);
-  background: #f7fef9;
-}
-
-.q-card.wrong {
-  border-color: var(--danger-border);
-  background: #fff9f9;
-}
-
-.q-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.q-num {
-  font-weight: 800;
-  font-size: 0.9rem;
-  color: var(--navy);
-}
-
-.q-cat {
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-
-.q-cat.signs {
-  background: #dbeafe;
-  color: #1e40af;
-}
-
-.q-cat.mechanics {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.q-state {
-  font-size: 0.74rem;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-
-.q-state.correct {
-  background: var(--success-bg);
-  color: var(--success);
-}
-
-.q-state.wrong {
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-
-.q-visual {
-  width: 100%;
-  height: 112px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-}
-
-.q-visual svg {
-  width: 94px;
-  height: 94px;
-  display: block;
-}
-
-.q-text {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text);
-  min-height: 46px;
-}
-
-.options-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: auto;
-}
-
-.option-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 9px 11px;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 0.88rem;
-  background: #ffffff;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.option-label:hover {
-  border-color: #93c5fd;
-  background: #f8fafc;
-}
-
-.option-label input[type="radio"] {
-  margin-top: 4px;
-  accent-color: var(--primary);
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.option-label.selected {
-  border-color: var(--primary);
-  background: #eff6ff;
-}
-
-.option-label.is-correct {
-  border-color: var(--success-border);
-  background: var(--success-bg);
-  color: var(--success);
-  font-weight: 700;
-}
-
-.option-label.is-wrong {
-  border-color: var(--danger-border);
-  background: var(--danger-bg);
-  color: var(--danger);
-  font-weight: 700;
-}
-
-.option-label.locked {
-  cursor: default;
-}
-
-.correct-tag {
-  display: inline-block;
-  margin-inline-start: 6px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--success);
-}
-
-/* Submit Area */
-.submit-area {
-  margin-top: 22px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Footer */
-.footer {
-  text-align: center;
-  padding: 18px 20px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  border-top: 1px solid #e2e8f0;
-  margin-top: 28px;
-}
+:root { /* تعريف متغيرات الألوان والظلال الموحدة في الموقع */
+  --bg: #f1f5f9; /* لون خلفية الصفحة */
+  --surface: #ffffff; /* لون خلفية البطاقات */
+  --text: #0f172a; /* لون النص الأساسي */
+  --muted: #475569; /* لون النص الثانوي الهادئ */
+  --border: #cbd5e1; /* لون الحدود */
+  --primary: #1d4ed8; /* اللون الأزرق الأساسي للأزرار */
+  --primary-hover: #1e40af; /* لون الزر الأزرق عند تمرير الماوس */
+  --navy: #0f172a; /* اللون الكحلي الداكن */
+  --success: #15803d; /* لون النجاح الأخضر */
+  --success-bg: #dcfce7; /* خلفية حالات النجاح */
+  --success-border: #22c55e; /* حد حالات النجاح */
+  --danger: #b91c1c; /* لون الخطر والرسوب الأحمر */
+  --danger-bg: #fee2e2; /* خلفية حالات الخطر */
+  --danger-border: #ef4444; /* حد حالات الخطر */
+  --warn: #b45309; /* لون التحذير البرتقالي */
+  --warn-bg: #fef3c7; /* خلفية حالات التحذير */
+  --warn-border: #f59e0b; /* حد حالات التحذير */
+  --radius: 14px; /* استدارة زوايا البطاقات */
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06); /* ظل خفيف للبطاقات */
+} /* نهاية المتغيرات */
+
+* { /* ضبط افتراضي لجميع العناصر */
+  box-sizing: border-box; /* احتساب الحواف والحشوة ضمن عرض العنصر */
+  margin: 0; /* إزالة الهوامش الخارجية الافتراضية */
+  padding: 0; /* إزالة الحشوة الداخلية الافتراضية */
+} /* نهاية الضبط الافتراضي */
+
+body { /* تنسيق جسم الصفحة الكامل */
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif; /* خطوط واضحة للعربية والإنكليزية */
+  background: var(--bg); /* تطبيق لون الخلفية */
+  color: var(--text); /* تطبيق لون النص */
+  line-height: 1.55; /* تباعد مريح بين الأسطر */
+  min-height: 100vh; /* جعل الصفحة تغطي كامل ارتفاع الشاشة */
+  display: flex; /* تفعيل التوزيع المرن عمودياً */
+  flex-direction: column; /* ترتيب الترويسة والمحتوى والتذييل عمودياً */
+} /* نهاية تنسيق الجسم */
+
+body.exam-protected #examSection { /* تفعيل منع التحديد أثناء الاختبار النشط فقط */
+  -webkit-user-select: none; /* منع تحديد النص في متصفحات Chrome وSafari */
+  user-select: none; /* منع تحديد النص والنسخ بالماوس */
+} /* نهاية منع التحديد */
+
+.hidden { /* كلاس لإخفاء أي عنصر بالكامل */
+  display: none !important; /* فرض الإخفاء لتغليب أي تنسيق آخر */
+} /* نهاية الإخفاء */
+
+.ltr-text { /* كلاس لعرض الأرقام والرموز من اليسار لليمين */
+  direction: ltr; /* فرض اتجاه من اليسار لليمين */
+  unicode-bidi: isolate; /* عزل النص عن الاتجاه العربي المحيط */
+} /* نهاية اتجاه النص */
+
+.topbar { /* تنسيق الشريط العلوي */
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); /* تدرّج لوني كحلي وأزرق */
+  color: #ffffff; /* نص أبيض داخل الشريط */
+  position: sticky; /* تثبيت الشريط في أعلى الشاشة أثناء التمرير */
+  top: 0; /* إلصاق الشريط بحافة الأعلى */
+  z-index: 100; /* إبقاء الشريط فوق الأسئلة */
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.2); /* ظل أسفل الشريط */
+} /* نهاية الشريط العلوي */
+
+.topbar-inner { /* تنسيق محتوى الشريط الداخلي */
+  max-width: 1360px; /* أقصى عرض للشريط */
+  margin: 0 auto; /* توسيط المحتوى أفقياً */
+  padding: 14px 20px; /* مسافات داخلية */
+  display: flex; /* توزيع العناصر أفقياً */
+  align-items: center; /* محاذاة العناصر عمودياً بالمنتصف */
+  justify-content: space-between; /* دفع الشعار لجهة والأزرار للجهة المقابلة */
+  gap: 16px; /* مسافة فاصلة بين العناصر */
+  flex-wrap: wrap; /* السماح بالالتفاف في الشاشات الصغيرة */
+} /* نهاية محتوى الشريط */
+
+.brand { /* تنسيق منطقة الشعار */
+  display: flex; /* عرض الشارة والعنوان بجانب بعضهما */
+  align-items: center; /* محاذاة عمودية بالمنتصف */
+  gap: 12px; /* مسافة بين الشارة والنص */
+} /* نهاية الشعار */
+
+.brand-badge { /* تنسيق شارة اسم النظام */
+  background: #38bdf8; /* خلفية سماوية بارزة */
+  color: #0f172a; /* نص داكن واضح */
+  font-weight: 800; /* خط عريض جداً */
+  font-size: 0.85rem; /* حجم خط صغير متناسق */
+  padding: 6px 10px; /* مساحة داخلية */
+  border-radius: 8px; /* تدوير الحواف */
+  letter-spacing: 0.5px; /* تباعد خفيف بين الأحرف */
+  direction: ltr; /* فرض اتجاه إنكليزي */
+} /* نهاية شارة النظام */
+
+.brand h1 { /* عنوان الموقع في الشريط */
+  font-size: 1.12rem; /* حجم خط العنوان */
+  font-weight: 700; /* خط عريض */
+} /* نهاية عنوان الموقع */
+
+.brand p { /* العنوان الفرعي في الشريط */
+  font-size: 0.82rem; /* حجم خط أصغر */
+  color: #cbd5e1; /* لون رمادي فاتح */
+} /* نهاية العنوان الفرعي */
+
+.topbar-actions { /* حاوية المؤقت والمخالفات والأزرار */
+  display: flex; /* صف أفقي */
+  align-items: center; /* محاذاة بالمنتصف */
+  gap: 8px; /* تباعد بين الشارات والأزرار */
+  flex-wrap: wrap; /* التفاف نظيف على الشاشات الضيقة */
+} /* نهاية حاوية الأزرار */
+
+.progress-badge, .timer-badge, .violation-badge { /* تنسيق مشترك للشارات العلوية */
+  padding: 6px 12px; /* مساحة داخلية */
+  border-radius: 999px; /* شكل كبسولة دائرية */
+  font-size: 0.85rem; /* حجم الخط */
+  font-weight: 800; /* خط عريض لسهولة القراءة */
+  direction: ltr; /* عرض الأرقام بشكل صحيح */
+  border: 1px solid rgba(255, 255, 255, 0.28); /* حد شفاف خفيف */
+} /* نهاية التنسيق المشترك */
+
+.progress-badge { /* شارة عدد الإجابات */
+  background: rgba(255, 255, 255, 0.14); /* خلفية شفافة */
+  color: #ffffff; /* نص أبيض */
+} /* نهاية شارة الإجابات */
+
+.timer-badge { /* شارة المؤقت التنازلي بالحالة العادية */
+  background: #0ea5e9; /* خلفية زرقاء واضحة */
+  color: #ffffff; /* نص أبيض */
+  min-width: 72px; /* تثبيت عرض لمنع اهتزاز الشريط أثناء العد */
+  text-align: center; /* توسيط الوقت */
+} /* نهاية شارة المؤقت */
+
+.timer-badge.warning { /* شارة المؤقت في آخر دقائق */
+  background: #d97706; /* خلفية برتقالية تحذيرية */
+  border-color: #fde68a; /* حد أصفر فاتح */
+} /* نهاية حالة التحذير */
+
+.timer-badge.critical { /* شارة المؤقت في آخر دقيقة */
+  background: #dc2626; /* خلفية حمراء حرجة */
+  border-color: #fecaca; /* حد وردي فاتح */
+  animation: pulseTimer 1s infinite; /* نبض خفيف للتنبيه البصري */
+} /* نهاية الحالة الحرجة */
+
+@keyframes pulseTimer { /* حركة النبض للمؤقت الحرج */
+  0%, 100% { transform: scale(1); } /* الحجم الطبيعي */
+  50% { transform: scale(1.06); } /* تكبير بسيط بالمنتصف */
+} /* نهاية حركة النبض */
+
+.violation-badge { /* شارة عدّاد المخالفات بالحالة النظيفة */
+  background: rgba(255, 255, 255, 0.14); /* خلفية شفافة */
+  color: #ffffff; /* نص أبيض */
+} /* نهاية شارة المخالفات */
+
+.violation-badge.has-warning { /* شارة المخالفات بعد أول مخالفة */
+  background: #f59e0b; /* خلفية برتقالية */
+  color: #0f172a; /* نص داكن واضح */
+} /* نهاية تحذير المخالفات */
+
+.violation-badge.is-locked { /* شارة المخالفات عند الوصول للحد الأقصى */
+  background: #dc2626; /* خلفية حمراء */
+  color: #ffffff; /* نص أبيض */
+} /* نهاية قفل المخالفات */
+
+.container { /* الحاوية الرئيسية */
+  max-width: 1360px; /* أقصى عرض للمحتوى */
+  width: 100%; /* عرض كامل */
+  margin: 24px auto; /* توسيط ومسافة علوية وسفلية */
+  padding: 0 20px; /* مسافات جانبية */
+  flex: 1; /* دفع التذييل لأسفل الشاشة */
+} /* نهاية الحاوية */
+
+.card { /* التنسيق الموحد للبطاقات */
+  background: var(--surface); /* خلفية بيضاء */
+  border: 1px solid var(--border); /* حد رمادي رقيق */
+  border-radius: var(--radius); /* تدوير الزوايا */
+  box-shadow: var(--shadow); /* تطبيق الظل */
+  padding: 20px; /* مسافة داخلية */
+} /* نهاية البطاقات */
+
+.muted { /* نص ثانوي بلون هادئ */
+  color: var(--muted); /* لون رمادي مائل للأزرق */
+  font-size: 0.92rem; /* حجم خط مناسب */
+} /* نهاية النص الثانوي */
+
+.btn { /* التنسيق الأساسي لجميع الأزرار */
+  display: inline-flex; /* محاذاة النص داخل الزر */
+  align-items: center; /* توسيط عمودي */
+  justify-content: center; /* توسيط أفقي */
+  gap: 8px; /* مسافة داخلية بين العناصر */
+  border: none; /* إزالة الحد الافتراضي */
+  border-radius: 10px; /* تدوير حواف الزر */
+  padding: 9px 18px; /* مساحة داخلية */
+  font-size: 0.92rem; /* حجم الخط */
+  font-weight: 700; /* خط عريض */
+  cursor: pointer; /* مؤشر يد عند التمرير */
+  transition: background 0.18s ease, transform 0.1s ease, opacity 0.18s ease; /* نعومة الانتقال */
+  font-family: inherit; /* وراثة خط الصفحة */
+} /* نهاية الأزرار */
+
+.btn:active { /* تأثير الضغط على الزر */
+  transform: scale(0.98); /* تصغير لحظي خفيف */
+} /* نهاية تأثير الضغط */
+
+.btn:disabled { /* مظهر الزر المعطّل */
+  opacity: 0.6; /* تقليل الشفافية */
+  cursor: not-allowed; /* مؤشر منع */
+} /* نهاية الزر المعطّل */
+
+.btn-primary { /* الزر الأساسي الأزرق */
+  background: var(--primary); /* خلفية زرقاء */
+  color: #ffffff; /* نص أبيض */
+} /* نهاية الزر الأزرق */
+
+.btn-primary:hover:not(:disabled) { /* تمرير الماوس على الزر الأزرق */
+  background: var(--primary-hover); /* تغميق الأزرق */
+} /* نهاية التمرير */
+
+.btn-secondary { /* الزر الثانوي للرجوع للوضع العادي */
+  background: #e2e8f0; /* خلفية رمادية فاتحة */
+  color: #0f172a; /* نص داكن */
+  border: 1px solid #cbd5e1; /* حد خفيف */
+} /* نهاية الزر الثانوي */
+
+.btn-secondary:hover:not(:disabled) { /* تمرير الماوس على الزر الثانوي */
+  background: #cbd5e1; /* تغميق بسيط */
+} /* نهاية التمرير */
+
+.btn-danger { /* الزر الأحمر للقفل بدون إرسال */
+  background: var(--danger); /* خلفية حمراء */
+  color: #ffffff; /* نص أبيض */
+} /* نهاية الزر الأحمر */
+
+.btn-danger:hover:not(:disabled) { /* تمرير الماوس على الزر الأحمر */
+  background: #991b1b; /* تغميق الأحمر */
+} /* نهاية التمرير */
+
+.btn-ghost { /* زر شفاف لإغلاق نافذة القفل */
+  background: transparent; /* بدون خلفية */
+  color: var(--text); /* نص داكن */
+  border: 1px solid var(--border); /* حد رمادي */
+} /* نهاية الزر الشفاف */
+
+.btn-ghost:hover:not(:disabled) { /* تمرير الماوس على الزر الشفاف */
+  background: #f1f5f9; /* خلفية خفيفة */
+} /* نهاية التمرير */
+
+.btn-outline { /* زر بإطار شفاف فوق الشريط العلوي */
+  background: rgba(255, 255, 255, 0.12); /* خلفية بيضاء شفافة */
+  color: #ffffff; /* نص أبيض */
+  border: 1px solid rgba(255, 255, 255, 0.35); /* إطار أبيض خفيف */
+} /* نهاية الزر المفرّغ */
+
+.btn-outline:hover:not(:disabled) { /* تمرير الماوس على الزر المفرّغ */
+  background: rgba(255, 255, 255, 0.22); /* زيادة الشفافية */
+} /* نهاية التمرير */
+
+.sync-box .btn-outline { /* تنسيق زر إعادة الإرسال داخل صندوق المزامنة */
+  background: #ffffff; /* خلفية بيضاء */
+  color: var(--text); /* نص داكن */
+  border-color: var(--border); /* حد رمادي */
+} /* نهاية زر المزامنة */
+
+.sync-box .btn-outline:hover:not(:disabled) { /* تمرير الماوس على زر المزامنة */
+  background: #f8fafc; /* تظليل فاتح */
+} /* نهاية التمرير */
+
+.btn-lg { /* مقاس كبير للأزرار المهمة */
+  padding: 12px 24px; /* حشوة أكبر */
+  font-size: 0.98rem; /* خط أكبر قليلاً */
+} /* نهاية المقاس الكبير */
+
+.start-layout { /* شبكة شاشة البداية بعمودين متجاورين */
+  display: grid; /* استخدام Grid */
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); /* عمود لبطاقة الدخول وعمود لبطاقة التعليمات */
+  gap: 20px; /* مسافة بين البطاقتين */
+  max-width: 1120px; /* أقصى عرض لشاشة البداية */
+  margin: 28px auto; /* توسيط الشاشة أفقياً ومسافة من الأعلى */
+  align-items: start; /* محاذاة البطاقتين للأعلى */
+} /* نهاية شبكة البداية */
+
+.start-card { /* بطاقة إدخال الرقم الوطني */
+  text-align: center; /* توسيط النصوص */
+  padding: 32px 28px; /* مسافات داخلية مريحة */
+} /* نهاية بطاقة الدخول */
+
+.start-card h2 { /* عنوان بطاقة الدخول */
+  font-size: 1.5rem; /* حجم العنوان */
+  margin-bottom: 10px; /* مسافة أسفل العنوان */
+} /* نهاية عنوان الدخول */
+
+.instructions-card { /* بطاقة التعليمات والتحذيرات */
+  border-inline-start: 5px solid var(--warn-border); /* شريط جانبي برتقالي لافت */
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 32%); /* تدرّج أصفر خفيف جداً في الأعلى */
+  padding: 26px 24px; /* حشوة داخلية مريحة */
+} /* نهاية بطاقة التعليمات */
+
+.instructions-head { /* ترويسة بطاقة التعليمات */
+  display: flex; /* ترتيب الأيقونة والعنوان أفقياً */
+  align-items: center; /* محاذاة بالمنتصف */
+  gap: 12px; /* مسافة بين الأيقونة والنص */
+  margin-bottom: 16px; /* مسافة قبل القائمة */
+} /* نهاية الترويسة */
+
+.instructions-icon { /* دائرة علامة التعجب */
+  width: 38px; /* عرض الدائرة */
+  height: 38px; /* ارتفاع الدائرة */
+  border-radius: 50%; /* شكل دائري كامل */
+  background: var(--warn-bg); /* خلفية صفراء فاتحة */
+  color: var(--warn); /* رمز برتقالي داكن */
+  border: 2px solid var(--warn-border); /* حد برتقالي */
+  display: flex; /* توسيط الرمز */
+  align-items: center; /* توسيط عمودي */
+  justify-content: center; /* توسيط أفقي */
+  font-size: 1.25rem; /* حجم علامة التعجب */
+  font-weight: 900; /* خط سميك جداً */
+  flex-shrink: 0; /* منع انكماش الدائرة */
+} /* نهاية الأيقونة */
+
+.instructions-head h2 { /* عنوان بطاقة التعليمات */
+  font-size: 1.22rem; /* حجم خط مناسب */
+  color: var(--navy); /* لون كحلي واضح */
+} /* نهاية عنوان التعليمات */
+
+.instructions-list { /* قائمة بنود التعليمات */
+  list-style: none; /* إزالة النقاط الافتراضية */
+  display: flex; /* ترتيب عمودي */
+  flex-direction: column; /* عنصر تحت عنصر */
+  gap: 10px; /* مسافة بين كل بند وآخر */
+} /* نهاية القائمة */
+
+.instructions-list li { /* كل بند في التعليمات */
+  background: #ffffff; /* خلفية بيضاء لكل بند */
+  border: 1px solid #e2e8f0; /* حد رمادي رقيق */
+  border-radius: 10px; /* تدوير الحواف */
+  padding: 10px 12px; /* مساحة داخلية */
+  font-size: 0.9rem; /* حجم خط سهل القراءة */
+  display: flex; /* عرض الرقم/العلامة والنص أفقياً */
+  align-items: flex-start; /* محاذاة للأعلى */
+  gap: 9px; /* مسافة بين العلامة والنص */
+} /* نهاية بند التعليمات */
+
+.rule-dot { /* الشارة الرقمية أو النقطة أمام كل تعليمات */
+  width: 22px; /* عرض الشارة */
+  height: 22px; /* ارتفاع الشارة */
+  border-radius: 50%; /* شكل دائري */
+  background: #dbeafe; /* خلفية زرقاء فاتحة */
+  color: #1e40af; /* رقم أزرق داكن */
+  font-size: 0.78rem; /* حجم الرقم */
+  font-weight: 800; /* خط عريض */
+  display: flex; /* توسيط الرقم */
+  align-items: center; /* توسيط عمودي */
+  justify-content: center; /* توسيط أفقي */
+  flex-shrink: 0; /* منع انكماش الشارة */
+  margin-top: 2px; /* موازنة ارتفاعها مع أول سطر */
+} /* نهاية الشارة الرقمية */
+
+.rule-dot.warn { /* شارة تحذيرية للبنود الحساسة */
+  background: var(--danger-bg); /* خلفية حمراء فاتحة */
+  color: var(--danger); /* لون أحمر */
+} /* نهاية الشارة التحذيرية */
+
+.meta-chips { /* صف الشارات التعريفية */
+  display: flex; /* عرض أفقي مرن */
+  flex-wrap: wrap; /* التفاف عند الضيق */
+  justify-content: center; /* توسيط الشارات */
+  gap: 8px; /* مسافة بين الشارات */
+  margin: 18px 0 24px; /* هوامش علوية وسفلية */
+} /* نهاية صف الشارات */
+
+.chip { /* تنسيق الشارة العادية */
+  background: #e2e8f0; /* خلفية رمادية فاتحة */
+  color: #1e293b; /* نص كحلي */
+  padding: 5px 12px; /* مساحة داخلية */
+  border-radius: 999px; /* شكل بيضاوي */
+  font-size: 0.84rem; /* حجم خط صغير */
+  font-weight: 600; /* خط شبه عريض */
+} /* نهاية الشارة */
+
+.chip-duration { /* شارة مدة الاختبار */
+  background: #dbeafe; /* خلفية زرقاء فاتحة */
+  color: #1e40af; /* نص أزرق داكن */
+} /* نهاية شارة المدة */
+
+.chip-pass { /* شارة علامة النجاح */
+  background: var(--success-bg); /* خلفية خضراء فاتحة */
+  color: var(--success); /* نص أخضر داكن */
+} /* نهاية شارة النجاح */
+
+.start-form { /* نموذج الرقم الوطني */
+  display: flex; /* ترتيب عمودي */
+  flex-direction: column; /* عنصر فوق الآخر */
+  gap: 10px; /* مسافة بين العناصر */
+  text-align: start; /* محاذاة التسمية حسب لغة الصفحة */
+} /* نهاية النموذج */
+
+.start-form label { /* تسمية الحقل */
+  font-weight: 700; /* خط عريض */
+  font-size: 0.95rem; /* حجم مناسب */
+} /* نهاية التسمية */
+
+.start-form input { /* خانة إدخال الرقم الوطني */
+  width: 100%; /* عرض كامل */
+  padding: 12px 14px; /* مساحة داخلية مريحة */
+  border: 1.5px solid var(--border); /* إطار واضح */
+  border-radius: 10px; /* زوايا مستديرة */
+  font-size: 1.02rem; /* حجم خط مريح للكتابة */
+  font-family: inherit; /* وراثة الخط */
+  direction: ltr; /* كتابة الأرقام الوطنية من اليسار لليمين */
+  text-align: center; /* توسيط الرقم والنص */
+  outline: none; /* إزالة الإطار الافتراضي للمتصفح */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* نعومة عند التركيز */
+} /* نهاية الحقل */
+
+html[dir="rtl"] .start-form input::placeholder { /* اتجاه النص التوضيحي في الوضع العربي */
+  direction: rtl; /* اتجاه عربي للنص التوضيحي */
+  unicode-bidi: plaintext; /* ضبط علامات الترقيم */
+} /* نهاية تنسيق العربي */
+
+.start-form input:focus { /* تأثير عند الضغط داخل حقل الرقم الوطني */
+  border-color: var(--primary); /* إطار أزرق */
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15); /* هالة زرقاء ناعمة */
+} /* نهاية التركيز */
+
+.error-text { /* تنسيق رسائل الخطأ */
+  color: var(--danger); /* لون أحمر */
+  font-size: 0.88rem; /* حجم خط صغير واضح */
+  font-weight: 600; /* خط شبه عريض */
+} /* نهاية رسالة الخطأ */
+
+.applicant-bar { /* شريط المتقدم فوق الأسئلة */
+  display: flex; /* صف أفقي */
+  align-items: center; /* محاذاة بالمنتصف */
+  justify-content: space-between; /* توزيع على الطرفين */
+  flex-wrap: wrap; /* التفاف للشاشات الصغيرة */
+  gap: 12px; /* مسافة فاصلة */
+  margin-bottom: 18px; /* مسافة قبل الشبكة */
+  padding: 14px 20px; /* حشوة داخلية */
+} /* نهاية شريط المتقدم */
+
+.locked-banner { /* شريط حالة القفل بدون إرسال */
+  margin-bottom: 20px; /* مسافة أسفل الشريط */
+  border-width: 2px; /* إطار سميك واضح */
+  border-color: var(--danger-border); /* لون إطار أحمر */
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); /* تدرّج أحمر فاتح */
+} /* نهاية شريط القفل */
+
+.locked-banner-content { /* محتوى شريط القفل */
+  display: flex; /* عرض النص والأزرار أفقياً */
+  align-items: center; /* محاذاة بالمنتصف */
+  justify-content: space-between; /* دفع النص لجهة والأزرار للجهة المقابلة */
+  flex-wrap: wrap; /* التفاف على الموبايل */
+  gap: 14px; /* مسافة بين العناصر */
+} /* نهاية محتوى شريط القفل */
+
+.locked-banner h2 { /* عنوان شريط القفل */
+  color: var(--danger); /* لون أحمر */
+  font-size: 1.2rem; /* حجم واضح */
+  margin-bottom: 4px; /* مسافة صغيرة تحت العنوان */
+} /* نهاية عنوان شريط القفل */
+
+.action-row { /* صف أزرار متجاورة */
+  display: flex; /* عرض أفقي */
+  flex-wrap: wrap; /* التفاف عند الضيق */
+  gap: 10px; /* مسافة بين الأزرار */
+} /* نهاية صف الأزرار */
+
+.result-banner { /* بطاقة النتيجة النهائية */
+  margin-bottom: 20px; /* مسافة قبل الأسئلة */
+  border-width: 2px; /* حد سميك */
+} /* نهاية بطاقة النتيجة */
+
+.result-banner.pass { /* مظهر النتيجة عند النجاح */
+  border-color: var(--success-border); /* إطار أخضر */
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%); /* خلفية خضراء فاتحة */
+} /* نهاية مظهر النجاح */
+
+.result-banner.fail { /* مظهر النتيجة عند الرسوب */
+  border-color: var(--danger-border); /* إطار أحمر */
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); /* خلفية حمراء فاتحة */
+} /* نهاية مظهر الرسوب */
+
+.result-head { /* رأس بطاقة النتيجة */
+  display: flex; /* عرض أفقي */
+  align-items: center; /* محاذاة عمودية */
+  justify-content: space-between; /* توزيع على الطرفين */
+  gap: 16px; /* مسافة فاصلة */
+  flex-wrap: wrap; /* التفاف على الموبايل */
+  margin-bottom: 16px; /* مسافة قبل الإحصائيات */
+} /* نهاية رأس النتيجة */
+
+.status-badge { /* شارة ناجح أو راسب */
+  display: inline-block; /* عرض كصندوق صغير */
+  padding: 4px 12px; /* مساحة داخلية */
+  border-radius: 999px; /* حواف دائرية */
+  font-size: 0.84rem; /* حجم الخط */
+  font-weight: 800; /* خط سميك */
+  margin-bottom: 6px; /* مسافة تحت الشارة */
+} /* نهاية الشارة */
+
+.status-badge.pass { /* ألوان شارة النجاح */
+  background: var(--success-bg); /* خلفية خضراء فاتحة */
+  color: var(--success); /* نص أخضر داكن */
+} /* نهاية نجاح الشارة */
+
+.status-badge.fail { /* ألوان شارة الرسوب */
+  background: var(--danger-bg); /* خلفية حمراء فاتحة */
+  color: var(--danger); /* نص أحمر داكن */
+} /* نهاية رسوب الشارة */
+
+.score-circle { /* دائرة العلامة النهائية */
+  width: 96px; /* عرض الدائرة */
+  height: 96px; /* ارتفاع الدائرة */
+  border-radius: 50%; /* جعلها دائرية */
+  display: flex; /* توسيط العلامة */
+  flex-direction: column; /* الرقم فوق المجموع */
+  align-items: center; /* توسيط أفقي */
+  justify-content: center; /* توسيط عمودي */
+  font-weight: 800; /* خط عريض */
+  border: 4px solid; /* إطار سميك */
+  direction: ltr; /* اتجاه رقمي */
+} /* نهاية دائرة العلامة */
+
+.score-circle.pass { /* دائرة النجاح */
+  border-color: var(--success-border); /* إطار أخضر */
+  color: var(--success); /* نص أخضر */
+  background: #ffffff; /* خلفية بيضاء */
+} /* نهاية دائرة النجاح */
+
+.score-circle.fail { /* دائرة الرسوب */
+  border-color: var(--danger-border); /* إطار أحمر */
+  color: var(--danger); /* نص أحمر */
+  background: #ffffff; /* خلفية بيضاء */
+} /* نهاية دائرة الرسوب */
+
+.score-circle span { /* رقم العلامة */
+  font-size: 1.75rem; /* حجم كبير واضح */
+  line-height: 1; /* إزالة المسافة الإضافية */
+} /* نهاية الرقم */
+
+.score-circle small { /* نص / 100 */
+  font-size: 0.78rem; /* حجم صغير */
+  color: var(--muted); /* لون هادئ */
+} /* نهاية / 100 */
+
+.result-stats { /* شبكة مربعات الإحصائيات */
+  display: grid; /* استخدام Grid */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* أربعة أعمدة متساوية */
+  gap: 12px; /* مسافة بين المربعات */
+  margin-bottom: 16px; /* مسافة قبل صندوق المزامنة */
+} /* نهاية الإحصائيات */
+
+.stat-box { /* مربع إحصائية واحد */
+  background: #f8fafc; /* خلفية فاتحة */
+  border: 1px solid #e2e8f0; /* حد خفيف */
+  border-radius: 10px; /* تدوير الحواف */
+  padding: 12px; /* مساحة داخلية */
+  text-align: center; /* توسيط النص */
+} /* نهاية مربع الإحصائية */
+
+.stat-box strong { /* قيمة الإحصائية */
+  display: block; /* سطر مستقل */
+  font-size: 1.05rem; /* حجم واضح */
+  margin-top: 2px; /* مسافة صغيرة من العنوان */
+  direction: ltr; /* اتجاه رقمي */
+} /* نهاية قيمة الإحصائية */
+
+.sync-box { /* صندوق حالة إرسال النتيجة لـ Supabase */
+  padding: 12px 14px; /* مساحة داخلية */
+  border-radius: 10px; /* تدوير الحواف */
+  background: #f1f5f9; /* خلفية رمادية فاتحة */
+  border: 1px solid var(--border); /* حد رمادي */
+  display: flex; /* صف أفقي */
+  align-items: center; /* محاذاة بالمنتصف */
+  justify-content: space-between; /* توزيع النص والزر */
+  gap: 12px; /* مسافة فاصلة */
+  flex-wrap: wrap; /* التفاف للشاشات الصغيرة */
+  margin-bottom: 14px; /* مسافة قبل أزرار النتيجة */
+  font-size: 0.9rem; /* حجم الخط */
+  font-weight: 600; /* خط شبه عريض */
+} /* نهاية صندوق المزامنة */
+
+.sync-box.ok { /* حالة نجاح الإرسال */
+  background: var(--success-bg); /* خلفية خضراء فاتحة */
+  border-color: var(--success-border); /* إطار أخضر */
+  color: var(--success); /* نص أخضر */
+} /* نهاية نجاح الإرسال */
+
+.sync-box.err { /* حالة فشل الإرسال */
+  background: var(--danger-bg); /* خلفية حمراء فاتحة */
+  border-color: var(--danger-border); /* إطار أحمر */
+  color: var(--danger); /* نص أحمر */
+} /* نهاية فشل الإرسال */
+
+.result-actions { /* صف أزرار ما بعد النتيجة */
+  display: flex; /* توزيع أفقي */
+  justify-content: flex-end; /* محاذاة الأزرار لطرف النهاية */
+  flex-wrap: wrap; /* التفاف عند الضيق */
+  gap: 10px; /* مسافة بين زر الرجوع للوضع العادي وزر اختبار جديد */
+} /* نهاية صف أزرار النتيجة */
+
+.questions-grid { /* شبكة الأسئلة المتجاوبة */
+  display: grid; /* تفعيل Grid */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 أسئلة بالصف على اللابتوب */
+  gap: 18px; /* مسافة بين البطاقات */
+} /* نهاية شبكة الأسئلة */
+
+.q-card { /* بطاقة سؤال واحد */
+  background: var(--surface); /* خلفية بيضاء */
+  border: 1.5px solid var(--border); /* حد واضح */
+  border-radius: var(--radius); /* حواف مستديرة */
+  box-shadow: var(--shadow); /* ظل خفيف */
+  padding: 16px; /* مساحة داخلية */
+  display: flex; /* ترتيب عمودي مرن */
+  flex-direction: column; /* عنصر تحت عنصر */
+  gap: 12px; /* مسافة بين أجزاء السؤال */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* انتقال ناعم */
+} /* نهاية بطاقة السؤال */
+
+.q-card.missing { /* تمييز السؤال غير المحلول */
+  border-color: var(--warn-border); /* إطار برتقالي */
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); /* توهج برتقالي */
+} /* نهاية السؤال الناقص */
+
+.q-card.correct { /* تمييز السؤال الصحيح بعد التصحيح */
+  border-color: var(--success-border); /* إطار أخضر */
+  background: #f7fef9; /* خلفية خضراء فاتحة جداً */
+} /* نهاية الصحيح */
+
+.q-card.wrong { /* تمييز السؤال الخطأ بعد التصحيح */
+  border-color: var(--danger-border); /* إطار أحمر */
+  background: #fff9f9; /* خلفية حمراء فاتحة جداً */
+} /* نهاية الخطأ */
+
+.q-header { /* رأس بطاقة السؤال */
+  display: flex; /* صف أفقي */
+  align-items: center; /* محاذاة بالمنتصف */
+  justify-content: space-between; /* الرقم بجهة والتصنيف بجهة */
+  gap: 8px; /* مسافة فاصلة */
+} /* نهاية رأس السؤال */
+
+.q-num { /* رقم السؤال */
+  font-weight: 800; /* خط سميك */
+  font-size: 0.9rem; /* حجم واضح */
+  color: var(--navy); /* لون داكن */
+} /* نهاية رقم السؤال */
+
+.q-cat { /* شارة تصنيف السؤال */
+  font-size: 0.74rem; /* خط صغير */
+  font-weight: 700; /* خط عريض */
+  padding: 3px 9px; /* مساحة داخلية */
+  border-radius: 999px; /* شكل دائري */
+} /* نهاية التصنيف */
+
+.q-cat.signs { /* تصنيف إشارات ومرور */
+  background: #dbeafe; /* خلفية زرقاء فاتحة */
+  color: #1e40af; /* نص أزرق */
+} /* نهاية الإشارات */
+
+.q-cat.mechanics { /* تصنيف ميكانيك */
+  background: #fef3c7; /* خلفية صفراء فاتحة */
+  color: #92400e; /* نص بني برتقالي */
+} /* نهاية الميكانيك */
+
+.q-state { /* شارة صح أو خطأ بعد التصحيح */
+  font-size: 0.74rem; /* حجم صغير */
+  font-weight: 800; /* خط عريض */
+  padding: 3px 8px; /* مساحة داخلية */
+  border-radius: 999px; /* شكل بيضاوي */
+} /* نهاية الشارة */
+
+.q-state.correct { /* شارة الإجابة الصحيحة */
+  background: var(--success-bg); /* خلفية خضراء */
+  color: var(--success); /* نص أخضر */
+} /* نهاية صحيحة */
+
+.q-state.wrong { /* شارة الإجابة الخاطئة */
+  background: var(--danger-bg); /* خلفية حمراء */
+  color: var(--danger); /* نص أحمر */
+} /* نهاية خاطئة */
+
+.q-visual { /* صندوق رسمة SVG للسؤال */
+  width: 100%; /* عرض كامل */
+  height: 112px; /* ارتفاع ثابت */
+  background: #f8fafc; /* خلفية فاتحة */
+  border: 1px solid #e2e8f0; /* حد خفيف */
+  border-radius: 10px; /* تدوير الحواف */
+  display: flex; /* توسيط الرسمة */
+  align-items: center; /* توسيط عمودي */
+  justify-content: center; /* توسيط أفقي */
+  padding: 8px; /* مساحة حول الرسمة */
+} /* نهاية صندوق الرسمة */
+
+.q-visual svg { /* مقاس رسمة SVG */
+  width: 94px; /* العرض */
+  height: 94px; /* الارتفاع */
+  display: block; /* إزالة المساحة السفلية الزائدة */
+} /* نهاية SVG */
+
+.q-text { /* نص السؤال */
+  font-size: 0.95rem; /* حجم مقروء */
+  font-weight: 700; /* خط عريض */
+  color: var(--text); /* لون داكن */
+  min-height: 46px; /* ارتفاع أدنى لتوحيد شكل البطاقات */
+} /* نهاية نص السؤال */
+
+.options-list { /* قائمة خيارات الإجابة */
+  display: flex; /* ترتيب عمودي */
+  flex-direction: column; /* خيار تحت خيار */
+  gap: 8px; /* مسافة بين الخيارات */
+  margin-top: auto; /* دفع الخيارات لأسفل البطاقة */
+} /* نهاية القائمة */
+
+.option-label { /* تنسيق بطاقة خيار واحد */
+  display: flex; /* وضع الدائرة بجانب النص */
+  align-items: flex-start; /* محاذاة للأعلى */
+  gap: 9px; /* مسافة بين الدائرة والنص */
+  padding: 9px 11px; /* مساحة داخلية */
+  border: 1.5px solid #e2e8f0; /* حد رمادي فاتح */
+  border-radius: 10px; /* تدوير الحواف */
+  cursor: pointer; /* مؤشر يد */
+  font-size: 0.88rem; /* حجم النص */
+  background: #ffffff; /* خلفية بيضاء */
+  transition: background 0.15s ease, border-color 0.15s ease; /* انتقال لطيف */
+} /* نهاية الخيار */
+
+.option-label:hover:not(.locked) { /* تأثير التمرير قبل القفل */
+  border-color: #93c5fd; /* حد أزرق فاتح */
+  background: #f8fafc; /* خلفية خفيفة */
+} /* نهاية التمرير */
+
+.option-label input[type="radio"] { /* زر الاختيار الدائري */
+  margin-top: 4px; /* موازنة مع أول سطر */
+  accent-color: var(--primary); /* لون أزرق عند التحديد */
+  flex-shrink: 0; /* منع انكماش الدائرة */
+  cursor: pointer; /* مؤشر يد */
+} /* نهاية زر الاختيار */
+
+.option-label.selected { /* مظهر الخيار المحدد قبل التصحيح */
+  border-color: var(--primary); /* حد أزرق */
+  background: #eff6ff; /* خلفية زرقاء خفيفة */
+} /* نهاية المحدد */
+
+.option-label.is-correct { /* مظهر الخيار الصحيح بعد التصحيح */
+  border-color: var(--success-border); /* حد أخضر */
+  background: var(--success-bg); /* خلفية خضراء */
+  color: var(--success); /* نص أخضر */
+  font-weight: 700; /* خط عريض */
+} /* نهاية الصحيح */
+
+.option-label.is-wrong { /* مظهر الخيار الخطأ بعد التصحيح */
+  border-color: var(--danger-border); /* حد أحمر */
+  background: var(--danger-bg); /* خلفية حمراء */
+  color: var(--danger); /* نص أحمر */
+  font-weight: 700; /* خط عريض */
+} /* نهاية الخطأ */
+
+.option-label.locked { /* مظهر الخيار بعد القفل أو التسليم */
+  cursor: default; /* مؤشر عادي */
+  opacity: 0.88; /* تخفيف خفيف للدلالة على القفل */
+} /* نهاية المقفل */
+
+.correct-tag { /* وسم الإجابة الصحيحة */
+  display: inline-block; /* بجانب نص الخيار */
+  margin-inline-start: 6px; /* مسافة قبل الوسم */
+  font-size: 0.72rem; /* خط صغير */
+  font-weight: 800; /* خط سميك */
+  color: var(--success); /* لون أخضر */
+} /* نهاية الوسم */
+
+.submit-area { /* منطقة التسليم السفلية */
+  margin-top: 22px; /* مسافة فوق المنطقة */
+  text-align: center; /* توسيط */
+  display: flex; /* ترتيب عمودي */
+  flex-direction: column; /* عنصر فوق عنصر */
+  align-items: center; /* توسيط أفقي */
+  gap: 10px; /* مسافة بين العناصر */
+} /* نهاية منطقة التسليم */
+
+.modal-overlay { /* الخلفية المظللة للنوافذ المنبثقة */
+  position: fixed; /* تغطية الشاشة بالكامل */
+  inset: 0; /* ملء كل الجهات الأربع */
+  background: rgba(15, 23, 42, 0.72); /* تعتيم داكن شبه شفاف */
+  backdrop-filter: blur(4px); /* ضبابية خفيفة خلف النافذة */
+  z-index: 999; /* فوق كل العناصر الأخرى */
+  display: flex; /* توسيط بطاقة النافذة */
+  align-items: center; /* توسيط عمودي */
+  justify-content: center; /* توسيط أفقي */
+  padding: 20px; /* هامش حماية على الموبايل */
+} /* نهاية خلفية النافذة */
+
+.modal-card { /* بطاقة النافذة المنبثقة */
+  background: #ffffff; /* خلفية بيضاء */
+  border-radius: 16px; /* حواف ناعمة */
+  max-width: 520px; /* أقصى عرض للنافذة */
+  width: 100%; /* عرض كامل ضمن الهامش */
+  padding: 28px 24px; /* حشوة مريحة */
+  text-align: center; /* توسيط النصوص */
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35); /* ظل واضح يبرز النافذة */
+  border-top: 6px solid var(--primary); /* شريط علوي لوني */
+} /* نهاية بطاقة النافذة */
+
+.modal-card.modal-warning { /* تمييز نافذة التحذير */
+  border-top-color: var(--warn-border); /* شريط علوي برتقالي */
+} /* نهاية نافذة التحذير */
+
+.modal-card.modal-danger { /* تمييز نافذة انتهاء الوقت أو القفل */
+  border-top-color: var(--danger-border); /* شريط علوي أحمر */
+} /* نهاية نافذة الخطر */
+
+.modal-badge { /* الشارة الصغيرة أعلى النافذة */
+  display: inline-block; /* صندوق مضغوط */
+  padding: 5px 14px; /* حشوة داخلية */
+  border-radius: 999px; /* شكل دائري */
+  font-size: 0.85rem; /* حجم الخط */
+  font-weight: 800; /* خط سميك */
+  direction: ltr; /* عرض الأرقام بشكل سليم */
+  margin-bottom: 12px; /* مسافة قبل العنوان */
+} /* نهاية شارة النافذة */
+
+.modal-badge.warn { /* شارة التحذير */
+  background: var(--warn-bg); /* خلفية صفراء فاتحة */
+  color: var(--warn); /* نص برتقالي */
+} /* نهاية شارة التحذير */
+
+.modal-badge.danger { /* شارة الخطر */
+  background: var(--danger-bg); /* خلفية حمراء فاتحة */
+  color: var(--danger); /* نص أحمر */
+} /* نهاية شارة الخطر */
+
+.modal-card h3 { /* عنوان النافذة */
+  font-size: 1.32rem; /* حجم بارز */
+  color: var(--navy); /* لون داكن */
+  margin-bottom: 10px; /* مسافة قبل الشرح */
+} /* نهاية عنوان النافذة */
+
+.modal-text { /* نص الشرح داخل النافذة */
+  color: var(--muted); /* لون رمادي هادئ */
+  font-size: 0.95rem; /* حجم مريح */
+  margin-bottom: 22px; /* مسافة قبل الأزرار */
+} /* نهاية نص النافذة */
+
+.modal-actions { /* حاوية أزرار النافذة */
+  display: flex; /* صف مرن */
+  justify-content: center; /* توسيط الأزرار */
+  gap: 10px; /* مسافة بين الأزرار */
+  flex-wrap: wrap; /* التفاف على الشاشات الصغيرة */
+} /* نهاية حاوية الأزرار */
+
+.modal-actions-split .btn { /* ضبط الأزرار المتعددة في النوافذ */
+  flex: 1 1 180px; /* توزيع متوازن مع حد أدنى للعرض */
+} /* نهاية ضبط الأزرار */
+
+.footer { /* تذييل الصفحة */
+  text-align: center; /* توسيط النص */
+  padding: 18px 20px; /* حشوة داخلية */
+  color: var(--muted); /* لون هادئ */
+  font-size: 0.82rem; /* حجم صغير */
+  border-top: 1px solid #e2e8f0; /* خط علوي فاصل */
+  margin-top: 28px; /* مسافة قبل التذييل */
+} /* نهاية التذييل */
+
+@media (max-width: 1024px) { /* تعديلات التابلت والشاشات المتوسطة */
+  .start-layout { /* وضع بطاقة الدخول والتعليمات فوق بعضهما */
+    grid-template-columns: 1fr; /* عمود واحد */
+    max-width: 680px; /* عرض متوازن بالمنتصف */
+  } /* نهاية تعديل البداية */
+  .questions-grid { /* تقليل أعمدة الأسئلة */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* سؤالان في كل صف */
+  } /* نهاية تعديل الأسئلة */
+  .result-stats { /* تقليل أعمدة الإحصائيات */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* مربعان في كل صف */
+  } /* نهاية تعديل الإحصائيات */
+} /* نهاية استعلام التابلت */
+
+@media (max-width: 639px) { /* تعديلات شاشات الموبايل */
+  .questions-grid { /* عمود واحد للأسئلة */
+    grid-template-columns: 1fr; /* سؤال واحد بالصف */
+  } /* نهاية عمود الأسئلة */
+  .topbar-inner { /* ترتيب الشريط عمودياً */
+    flex-direction: column; /* العنوان فوق الأزرار */
+    align-items: flex-start; /* محاذاة للبداية */
+  } /* نهاية ترتيب الشريط */
+  .topbar-actions { /* عرض كامل لصف الأزرار والشارات */
+    width: 100%; /* استغلال كامل العرض */
+    justify-content: space-between; /* توزيع المساحة */
+  } /* نهاية الأزرار */
+  .result-stats { /* عمودان للإحصائيات على الموبايل */
+    grid-template-columns: 1fr 1fr; /* مربعان بالصف */
+  } /* نهاية الإحصائيات */
+  .start-card, .instructions-card { /* تقليل الحشوة قليلاً على الموبايل */
+    padding: 22px 18px; /* مساحة مناسبة للشاشة الصغيرة */
+  } /* نهاية حشوة الموبايل */
+} /* نهاية استعلام الموبايل */

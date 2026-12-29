@@ -1,132 +1,185 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IIDVLMS — بوابة الاختبار النظري</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-badge">IIDVLMS</span>
-        <div>
-          <h1 id="siteTitle">بوابة الاختبار النظري للقيادة</h1>
-          <p id="siteSubtitle">100 سؤال (50 إشارات ومرور + 50 ميكانيك) — النجاح من 60/100</p>
-        </div>
-      </div>
+<!DOCTYPE html> <!-- تعريف نوع المستند كـ HTML5 -->
+<html lang="ar" dir="rtl"> <!-- لغة الصفحة الافتراضية عربي واتجاه من اليمين لليسار -->
+<head> <!-- بداية قسم رأس الصفحة والإعدادات -->
+  <meta charset="UTF-8" /> <!-- ضبط ترميز الحروف لدعم العربية والإنكليزية -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- جعل الصفحة متجاوبة مع الموبايل واللابتوب -->
+  <title>IIDVLMS — بوابة الاختبار النظري</title> <!-- عنوان التبويب في المتصفح -->
+  <link rel="stylesheet" href="style.css" /> <!-- ربط ملف التنسيق والألوان -->
+</head> <!-- نهاية قسم رأس الصفحة -->
+<body> <!-- بداية جسم الصفحة المرئي -->
+  <header class="topbar"> <!-- الشريط العلوي الثابت أعلى الصفحة -->
+    <div class="topbar-inner"> <!-- حاوية توسيط عناصر الشريط العلوي -->
+      <div class="brand"> <!-- قسم الشعار واسم النظام -->
+        <span class="brand-badge">IIDVLMS</span> <!-- شارة اسم المشروع -->
+        <div> <!-- حاوية العنوان والوصف -->
+          <h1 id="siteTitle">بوابة الاختبار النظري للقيادة</h1> <!-- العنوان الرئيسي للبوابة -->
+          <p id="siteSubtitle">100 سؤال (50 إشارات ومرور + 50 ميكانيك) — النجاح من 60/100</p> <!-- الوصف المختصر للاختبار -->
+        </div> <!-- نهاية حاوية العنوان والوصف -->
+      </div> <!-- نهاية قسم الشعار -->
 
-      <div class="topbar-actions">
-        <span id="progressBadge" class="progress-badge hidden">0 / 100</span>
-        <button id="langToggle" class="btn btn-outline" type="button">EN</button>
-      </div>
-    </div>
-  </header>
+      <div class="topbar-actions"> <!-- قسم العدادات والأزرار على طرف الشريط -->
+        <span id="timerBadge" class="timer-badge hidden">30:00</span> <!-- شارة المؤقت التنازلي وتظهر أثناء الاختبار -->
+        <span id="violationBadge" class="violation-badge hidden">0 / 3</span> <!-- شارة عدّاد المخالفات وتظهر أثناء الاختبار -->
+        <span id="progressBadge" class="progress-badge hidden">0 / 100</span> <!-- شارة عدد الأسئلة المحلولة -->
+        <button id="exitFullscreenTopBtn" class="btn btn-outline hidden" type="button">وضع عادي</button> <!-- زر علوي للرجوع للوضع العادي بعد الانتهاء أو القفل -->
+        <button id="langToggle" class="btn btn-outline" type="button">EN</button> <!-- زر تبديل اللغة بين العربية والإنكليزية -->
+      </div> <!-- نهاية قسم العدادات والأزرار -->
+    </div> <!-- نهاية حاوية الشريط العلوي -->
+  </header> <!-- نهاية الشريط العلوي -->
 
-  <main class="container">
-    <!-- شاشة الدخول بالرقم الوطني فقط -->
-    <section id="startSection" class="card start-card">
-      <h2 id="startTitle">ابدأ الاختبار النظري</h2>
-      <p id="startDesc" class="muted">
-        أدخل رقمك الوطني فقط لبدء الاختبار. كل سؤال عليه علامة واحدة (المجموع من 100)، وتحتاج على الأقل 60 إجابة صحيحة (60/100) للنجاح.
-      </p>
+  <main class="container"> <!-- الحاوية الرئيسية لمحتوى الصفحة -->
+    <section id="startSection" class="start-layout"> <!-- شاشة البداية وتضم بطاقتين جنباً إلى جنب -->
+      <div class="card start-card"> <!-- بطاقة إدخال الرقم الوطني وبدء الاختبار -->
+        <h2 id="startTitle">ابدأ الاختبار النظري</h2> <!-- عنوان بطاقة البدء -->
+        <p id="startDesc" class="muted">أدخل رقمك الوطني لبدء الاختبار. كل سؤال عليه علامة واحدة.</p> <!-- شرح مختصر لطريقة البدء -->
 
-      <div class="meta-chips">
-        <span class="chip" id="chipTotal">100 سؤال</span>
-        <span class="chip" id="chipSigns">50 إشارات ومرور</span>
-        <span class="chip" id="chipMech">50 ميكانيك</span>
-        <span class="chip chip-pass" id="chipPass">النجاح: 60 / 100</span>
-      </div>
+        <div class="meta-chips"> <!-- صف الشارات التعريفية للاختبار -->
+          <span class="chip" id="chipTotal">100 سؤال</span> <!-- شارة إجمالي عدد الأسئلة -->
+          <span class="chip" id="chipSigns">50 إشارات ومرور</span> <!-- شارة أسئلة الإشارات -->
+          <span class="chip" id="chipMech">50 ميكانيك</span> <!-- شارة أسئلة الميكانيك -->
+          <span class="chip chip-duration" id="chipDuration">المدة: 30 دقيقة</span> <!-- شارة مدة الاختبار وتُحدَّث من config.js -->
+          <span class="chip chip-pass" id="chipPass">النجاح: 60 / 100</span> <!-- شارة علامة النجاح -->
+        </div> <!-- نهاية صف الشارات -->
 
-      <form id="startForm" class="start-form" novalidate>
-        <label for="nationalNoInput" id="nationalNoLabel">الرقم الوطني</label>
-        <input
-          id="nationalNoInput"
-          type="text"
-          autocomplete="off"
-          maxlength="32"
-          placeholder="أدخل رقمك الوطني"
-          required
-        />
-        <p id="startError" class="error-text hidden"></p>
-        <button id="startBtn" type="submit" class="btn btn-primary btn-lg">بدء الاختبار</button>
-      </form>
-    </section>
+        <form id="startForm" class="start-form" novalidate> <!-- نموذج إدخال الرقم الوطني -->
+          <label for="nationalNoInput" id="nationalNoLabel">الرقم الوطني</label> <!-- تسمية حقل الرقم الوطني -->
+          <input id="nationalNoInput" type="text" autocomplete="off" maxlength="32" placeholder="أدخل الرقم الوطني" required /> <!-- حقل إدخال الرقم الوطني بدون حفظ تلقائي وبدون مثال -->
+          <p id="startError" class="error-text hidden"></p> <!-- نص الخطأ إذا تُرك الحقل فارغاً -->
+          <button id="startBtn" type="submit" class="btn btn-primary btn-lg">بدء الاختبار</button> <!-- زر بدء الاختبار وتفعيل ملء الشاشة والمؤقت -->
+        </form> <!-- نهاية النموذج -->
+      </div> <!-- نهاية بطاقة البدء -->
 
-    <!-- شاشة الاختبار والنتيجة -->
-    <section id="examSection" class="hidden">
-      <div class="applicant-bar card">
-        <div>
-          <span id="applicantLabel" class="muted">الرقم الوطني:</span>
-          <strong id="applicantValue" class="ltr-text"></strong>
-        </div>
-        <div class="applicant-progress">
-          <span id="answeredLabel">تمت الإجابة على:</span>
-          <strong id="answeredCount">0 / 100</strong>
-        </div>
-      </div>
+      <aside class="card instructions-card"> <!-- بطاقة التعليمات والتحذيرات بجانب بطاقة الدخول -->
+        <div class="instructions-head"> <!-- ترويسة بطاقة التعليمات -->
+          <span class="instructions-icon">!</span> <!-- أيقونة تنبيه بصرية -->
+          <div> <!-- حاوية عنوان التعليمات -->
+            <h2 id="instructionsTitle">تعليمات وتحذيرات الاختبار</h2> <!-- عنوان صندوق التعليمات -->
+            <p id="instructionsSubtitle" class="muted">يُرجى قراءتها بعناية قبل البدء</p> <!-- وصف فرعي قصير -->
+          </div> <!-- نهاية حاوية عنوان التعليمات -->
+        </div> <!-- نهاية ترويسة بطاقة التعليمات -->
+        <ul id="instructionsList" class="instructions-list"></ul> <!-- قائمة التعليمات وتُملأ ديناميكياً من app.js وconfig.js -->
+      </aside> <!-- نهاية بطاقة التعليمات -->
+    </section> <!-- نهاية شاشة البداية -->
 
-      <!-- ملخص النتيجة بعد التسليم -->
-      <div id="resultBanner" class="card result-banner hidden">
-        <div class="result-head">
-          <div>
-            <span id="resultStatusBadge" class="status-badge"></span>
-            <h2 id="resultHeadline"></h2>
-          </div>
-          <div class="score-circle" id="scoreCircle">
-            <span id="scoreValue">0</span>
-            <small>/ 100</small>
-          </div>
-        </div>
+    <section id="examSection" class="hidden"> <!-- شاشة الاختبار والنتيجة وتكون مخفية قبل البدء -->
+      <div class="applicant-bar card"> <!-- شريط معلومات المتقدم أعلى الأسئلة -->
+        <div> <!-- حاوية الرقم الوطني -->
+          <span id="applicantLabel" class="muted">الرقم الوطني:</span> <!-- تسمية الرقم الوطني -->
+          <strong id="applicantValue" class="ltr-text"></strong> <!-- قيمة الرقم الوطني المدخل -->
+        </div> <!-- نهاية حاوية الرقم الوطني -->
+        <div class="applicant-progress"> <!-- حاوية التقدم والعداد -->
+          <span id="answeredLabel">تمت الإجابة على:</span> <!-- نص التقدم -->
+          <strong id="answeredCount">0 / 100</strong> <!-- رقم الأسئلة المجاب عليها -->
+        </div> <!-- نهاية حاوية التقدم -->
+      </div> <!-- نهاية شريط المتقدم -->
 
-        <div class="result-stats">
-          <div class="stat-box">
-            <span id="statCorrectLabel" class="muted">الإجابات الصحيحة</span>
-            <strong id="statCorrect">0 / 100</strong>
-          </div>
-          <div class="stat-box">
-            <span id="statSignsLabel" class="muted">قسم الإشارات</span>
-            <strong id="statSigns">0 / 50</strong>
-          </div>
-          <div class="stat-box">
-            <span id="statMechLabel" class="muted">قسم الميكانيك</span>
-            <strong id="statMech">0 / 50</strong>
-          </div>
-          <div class="stat-box">
-            <span id="statPassLabel" class="muted">علامة النجاح</span>
-            <strong>60 / 100</strong>
-          </div>
-        </div>
+      <div id="lockedBanner" class="card locked-banner hidden"> <!-- شريط يظهر أعلى الصفحة عند قفل الاختبار بدون إرسال -->
+        <div class="locked-banner-content"> <!-- حاوية نص القفل والأزرار -->
+          <div> <!-- حاوية عنوان ووصف القفل -->
+            <h2 id="lockedBannerTitle"></h2> <!-- عنوان سبب القفل -->
+            <p id="lockedBannerText" class="muted"></p> <!-- تفاصيل سبب القفل -->
+          </div> <!-- نهاية حاوية عنوان ووصف القفل -->
+          <div class="action-row"> <!-- صف أزرار ما بعد القفل -->
+            <button id="lockedExitFsBtn" type="button" class="btn btn-secondary"></button> <!-- زر الرجوع لوضع الشاشة العادية -->
+            <button id="lockedNewExamBtn" type="button" class="btn btn-primary"></button> <!-- زر بدء اختبار جديد لمتقدم آخر -->
+          </div> <!-- نهاية صف الأزرار -->
+        </div> <!-- نهاية حاوية محتوى القفل -->
+      </div> <!-- نهاية شريط القفل -->
 
-        <div id="syncBox" class="sync-box">
-          <p id="syncMessage"></p>
-          <button id="retrySendBtn" type="button" class="btn btn-outline hidden"></button>
-        </div>
+      <div id="resultBanner" class="card result-banner hidden"> <!-- بطاقة ملخص النتيجة بعد التسليم -->
+        <div class="result-head"> <!-- رأس بطاقة النتيجة -->
+          <div> <!-- حاوية الشارة والعنوان -->
+            <span id="resultStatusBadge" class="status-badge"></span> <!-- شارة ناجح أو راسب -->
+            <h2 id="resultHeadline"></h2> <!-- جملة النتيجة الرئيسية -->
+          </div> <!-- نهاية حاوية الشارة والعنوان -->
+          <div class="score-circle" id="scoreCircle"> <!-- دائرة عرض العلامة النهائية -->
+            <span id="scoreValue">0</span> <!-- رقم العلامة النهائية -->
+            <small>/ 100</small> <!-- المجموع الكلي -->
+          </div> <!-- نهاية دائرة العلامة -->
+        </div> <!-- نهاية رأس بطاقة النتيجة -->
 
-        <div class="result-actions">
-          <button id="newExamBtn" type="button" class="btn btn-primary"></button>
-        </div>
-      </div>
+        <div class="result-stats"> <!-- شبكة الإحصائيات الأربعة -->
+          <div class="stat-box"> <!-- مربع عدد الإجابات الصحيحة -->
+            <span id="statCorrectLabel" class="muted">الإجابات الصحيحة</span> <!-- عنوان المربع -->
+            <strong id="statCorrect">0 / 100</strong> <!-- قيمة الإجابات الصحيحة -->
+          </div> <!-- نهاية مربع الإجابات الصحيحة -->
+          <div class="stat-box"> <!-- مربع علامة الإشارات -->
+            <span id="statSignsLabel" class="muted">قسم الإشارات</span> <!-- عنوان المربع -->
+            <strong id="statSigns">0 / 50</strong> <!-- قيمة علامة الإشارات -->
+          </div> <!-- نهاية مربع الإشارات -->
+          <div class="stat-box"> <!-- مربع علامة الميكانيك -->
+            <span id="statMechLabel" class="muted">قسم الميكانيك</span> <!-- عنوان المربع -->
+            <strong id="statMech">0 / 50</strong> <!-- قيمة علامة الميكانيك -->
+          </div> <!-- نهاية مربع الميكانيك -->
+          <div class="stat-box"> <!-- مربع علامة النجاح -->
+            <span id="statPassLabel" class="muted">علامة النجاح</span> <!-- عنوان المربع -->
+            <strong id="statPassValue">60 / 100</strong> <!-- قيمة علامة النجاح -->
+          </div> <!-- نهاية مربع علامة النجاح -->
+        </div> <!-- نهاية شبكة الإحصائيات -->
 
-      <!-- شبكة الأسئلة المتجاوبة: 3 / 2 / 1 -->
-      <div id="questionsGrid" class="questions-grid"></div>
+        <div id="syncBox" class="sync-box"> <!-- صندوق حالة إرسال النتيجة إلى Supabase -->
+          <p id="syncMessage"></p> <!-- رسالة حالة الإرسال -->
+          <button id="retrySendBtn" type="button" class="btn btn-outline hidden"></button> <!-- زر إعادة الإرسال عند فشل الشبكة -->
+        </div> <!-- نهاية صندوق الإرسال -->
 
-      <!-- شريط التسليم -->
-      <div id="submitArea" class="card submit-area">
-        <p id="submitHint" class="muted"></p>
-        <p id="submitError" class="error-text hidden"></p>
-        <button id="submitBtn" type="button" class="btn btn-primary btn-lg"></button>
-      </div>
-    </section>
-  </main>
+        <div class="result-actions"> <!-- صف أزرار ما بعد عرض النتيجة -->
+          <button id="resultExitFsBtn" type="button" class="btn btn-secondary"></button> <!-- زر الرجوع لوضع الشاشة العادية وإظهار أزرار الإغلاق -->
+          <button id="newExamBtn" type="button" class="btn btn-primary"></button> <!-- زر اختبار جديد لمتقدم آخر -->
+        </div> <!-- نهاية صف الأزرار -->
+      </div> <!-- نهاية بطاقة النتيجة -->
 
-  <footer class="footer">
-    <p id="footerText">IIDVLMS — النظام الذكي المتكامل لإدارة رخص القيادة والمركبات</p>
-  </footer>
+      <div id="questionsGrid" class="questions-grid"></div> <!-- شبكة الأسئلة المتجاوبة (3 / 2 / 1) -->
 
-  <script src="config.js"></script>
-  <script src="questions.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+      <div id="submitArea" class="card submit-area"> <!-- منطقة زر التسليم أسفل الأسئلة -->
+        <p id="submitHint" class="muted"></p> <!-- ملاحظة التأكد من حل كل الأسئلة -->
+        <p id="submitError" class="error-text hidden"></p> <!-- رسالة خطأ عند وجود أسئلة غير محلولة -->
+        <button id="submitBtn" type="button" class="btn btn-primary btn-lg"></button> <!-- زر تسليم الاختبار وإرسال النتيجة -->
+      </div> <!-- نهاية منطقة التسليم -->
+    </section> <!-- نهاية شاشة الاختبار -->
+  </main> <!-- نهاية الحاوية الرئيسية -->
+
+  <div id="warningModal" class="modal-overlay hidden" role="dialog" aria-modal="true"> <!-- نافذة تحذير المخالفة (1/3 و 2/3) -->
+    <div class="modal-card modal-warning"> <!-- بطاقة التحذير -->
+      <span id="warningCountBadge" class="modal-badge warn">1 / 3</span> <!-- شارة رقم المخالفة الحالية -->
+      <h3 id="warningTitle"></h3> <!-- عنوان التحذير -->
+      <p id="warningMessage" class="modal-text"></p> <!-- نص رسالة التحذير وسبب المخالفة -->
+      <div class="modal-actions"> <!-- حاوية زر العودة للاختبار -->
+        <button id="resumeExamBtn" type="button" class="btn btn-primary btn-lg"></button> <!-- زر إغلاق التحذير والعودة لملء الشاشة -->
+      </div> <!-- نهاية حاوية الزر -->
+    </div> <!-- نهاية بطاقة التحذير -->
+  </div> <!-- نهاية نافذة التحذير -->
+
+  <div id="timeoutModal" class="modal-overlay hidden" role="dialog" aria-modal="true"> <!-- نافذة انتهاء الوقت مع الزرين المطلوبين -->
+    <div class="modal-card modal-danger"> <!-- بطاقة انتهاء الوقت -->
+      <span class="modal-badge danger">00:00</span> <!-- شارة وصول المؤقت للصفر -->
+      <h3 id="timeoutTitle"></h3> <!-- عنوان انتهاء الوقت -->
+      <p id="timeoutMessage" class="modal-text"></p> <!-- شرح الخيارين للطالب -->
+      <div class="modal-actions modal-actions-split"> <!-- حاوية الزرين جنباً إلى جنب -->
+        <button id="timeoutLockOnlyBtn" type="button" class="btn btn-danger btn-lg"></button> <!-- الزر الأول: قفل الاختبار بدون إرسال -->
+        <button id="timeoutSubmitBtn" type="button" class="btn btn-primary btn-lg"></button> <!-- الزر الثاني: إرسال الإجابات الحالية وإغلاق -->
+      </div> <!-- نهاية حاوية الزرين -->
+    </div> <!-- نهاية بطاقة انتهاء الوقت -->
+  </div> <!-- نهاية نافذة انتهاء الوقت -->
+
+  <div id="lockModal" class="modal-overlay hidden" role="dialog" aria-modal="true"> <!-- نافذة القفل النهائي عند المخالفة الثالثة أو القفل اليدوي -->
+    <div class="modal-card modal-danger"> <!-- بطاقة القفل النهائي -->
+      <span class="modal-badge danger">LOCKED</span> <!-- شارة القفل -->
+      <h3 id="lockModalTitle"></h3> <!-- عنوان القفل النهائي -->
+      <p id="lockModalMessage" class="modal-text"></p> <!-- شرح سبب إغلاق الاختبار -->
+      <div class="modal-actions modal-actions-split"> <!-- حاوية أزرار ما بعد القفل -->
+        <button id="lockModalExitFsBtn" type="button" class="btn btn-secondary"></button> <!-- زر العودة لوضع الشاشة العادية -->
+        <button id="lockModalCloseBtn" type="button" class="btn btn-ghost"></button> <!-- زر إخفاء النافذة وعرض الشريط الخلفي -->
+        <button id="lockModalNewBtn" type="button" class="btn btn-primary"></button> <!-- زر بدء اختبار جديد لمتقدم آخر -->
+      </div> <!-- نهاية حاوية الأزرار -->
+    </div> <!-- نهاية بطاقة القفل النهائي -->
+  </div> <!-- نهاية نافذة القفل النهائي -->
+
+  <footer class="footer"> <!-- تذييل الصفحة -->
+    <p id="footerText">IIDVLMS — النظام الذكي المتكامل لإدارة رخص القيادة والمركبات</p> <!-- نص الحقوق واسم المشروع -->
+  </footer> <!-- نهاية التذييل -->
+
+  <script src="config.js"></script> <!-- تحميل ملف الإعدادات أولاً -->
+  <script src="questions.js"></script> <!-- تحميل بنك الـ 100 سؤال -->
+  <script src="app.js"></script> <!-- تحميل منطق الاختبار والحماية والمزامنة -->
+</body> <!-- نهاية جسم الصفحة -->
+</html> <!-- نهاية المستند -->
